@@ -1,8 +1,7 @@
 import { Search } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { claseInput } from './ui'
-
-const normalizar = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+import { normalizar } from '../lib/format'
 
 /** Lista con buscador para elegir un cliente o un lugar. */
 export function Selector<T extends { id: string }>({

@@ -53,3 +53,6 @@ export const duracion = (min: number | null) => {
 
 /** Convierte lo que escribe el usuario ('270.000', '270000') en número. */
 export const leerPlata = (s: string) => Number(s.replace(/\D/g, '')) || 0
+
+/** Para buscar sin que importen acentos ni mayúsculas. */
+export const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()

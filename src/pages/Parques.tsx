@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { ElegirPlan } from '../components/ElegirPlan'
 import { Cargando, Encabezado, Error, Hoja, Lista, Segmentado, Vacio, claseInput } from '../components/ui'
 import { useDatos } from '../lib/api'
-import { fechaCorta, plata } from '../lib/format'
+import { fechaCorta, normalizar, plata } from '../lib/format'
 import { useGuardado } from '../lib/guardado'
 import { usePlan } from '../lib/plan'
 import { saldosPorCliente, statsParque } from '../lib/stats'
@@ -12,8 +12,6 @@ import type { Cliente } from '../lib/types'
 
 type Orden = 'nombre' | 'viejo' | 'nuevo'
 type Filtro = 'activos' | 'inactivos' | 'deben' | 'todos'
-
-const normalizar = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
 export function Parques() {
   const { clientes, parques, trabajos, pagos, cargando, error } = useDatos()

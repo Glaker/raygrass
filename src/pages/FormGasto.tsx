@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { Boton, BotonBorrar, Campo, Cargando, Encabezado, Entrada, EntradaPlata, Error, claseInput } from '../components/ui'
 import { useBorrar, useGastos, useGuardar } from '../lib/api'
 import { hoy } from '../lib/format'
@@ -16,6 +16,9 @@ export function FormGasto() {
 
 function Formulario({ gasto }: { gasto?: Gasto }) {
   const nav = useNavigate()
+  const { key } = useLocation()
+  // Al editar se vuelve a donde estaba (la búsqueda o el mes que miraba); 'default' es que entró directo por la URL.
+  const volver = () => (gasto && key !== 'default' ? nav(-1) : nav('/gastos', { replace: true }))
   const [categoria, setCategoria] = useState<Categoria>(gasto?.categoria ?? 'combustible')
   const [monto, setMonto] = useState(gasto?.monto ?? 0)
   const [fecha, setFecha] = useState(gasto?.fecha ?? hoy())
@@ -32,7 +35,7 @@ function Formulario({ gasto }: { gasto?: Gasto }) {
           e.preventDefault()
           guardar.mutate(
             { id: gasto?.id, categoria, monto, fecha, descripcion: descripcion.trim() || null },
-            { onSuccess: () => nav('/gastos', { replace: true }) },
+            { onSuccess: volver },
           )
         }}
       >
@@ -77,7 +80,7 @@ function Formulario({ gasto }: { gasto?: Gasto }) {
       {gasto && (
         <div className="mt-10 flex flex-col gap-2 border-t border-tallo pt-6">
           <Error error={borrar.error} />
-          <BotonBorrar texto="Borrar gasto" cargando={borrar.isPending} onConfirmar={() => borrar.mutate(gasto.id, { onSuccess: () => nav('/gastos', { replace: true }) })} />
+          <BotonBorrar texto="Borrar gasto" cargando={borrar.isPending} onConfirmar={() => borrar.mutate(gasto.id, { onSuccess: volver })} />
         </div>
       )}
     </>

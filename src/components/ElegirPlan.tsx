@@ -1,11 +1,9 @@
 import { Check, Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { fechaCorta } from '../lib/format'
+import { fechaCorta, normalizar } from '../lib/format'
 import type { StatsParque } from '../lib/stats'
 import type { Parque } from '../lib/types'
 import { Boton, claseInput } from './ui'
-
-const normalizar = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
 export interface Opcion {
   p: Parque
